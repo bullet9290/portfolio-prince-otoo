@@ -4,8 +4,8 @@ import ProjectCard from '@/components/ui/ProjectCard'
 import SectionHeading from '@/components/ui/SectionHeading'
 
 export const metadata: Metadata = {
-  title: 'Projects | Your Name',
-  description: 'Browse my latest projects and case studies.',
+  title: 'Projects | Prince Essel',
+  description: 'Browse my latest web and mobile projects and case studies.',
 }
 
 export default function ProjectsPage() {

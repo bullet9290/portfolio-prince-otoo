@@ -6,8 +6,8 @@ export const navLinks = [
 ]
 
 export const socialLinks = {
-  github: 'https://github.com/yourusername',
-  linkedin: 'https://linkedin.com/in/yourusername',
-  twitter: 'https://twitter.com/yourusername',
-  email: 'mailto:your.email@example.com',
+  github: 'https://github.com/bullet9290',
+  linkedin: 'https://www.linkedin.com/in/prince-essel-ba4a48326/',
+  whatsapp: 'https://wa.me/233244821278',
+  email: 'mailto:kingsfordessel242@gmail.com',
 }

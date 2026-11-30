@@ -6,12 +6,12 @@ interface SectionHeadingProps {
 
 export default function SectionHeading({ title, subtitle, centered = true }: SectionHeadingProps) {
   return (
-    <div className={`mb-12 ${centered ? 'text-center' : ''}`}>
-      <h2 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">
+    <div className={`mb-8 md:mb-12 ${centered ? 'text-center' : ''}`}>
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 md:mb-4 gradient-text">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+        <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto px-2">
           {subtitle}
         </p>
       )}

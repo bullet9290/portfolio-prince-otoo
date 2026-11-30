@@ -33,7 +33,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </Link>
 
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
-          <div className="relative h-96 w-full">
+          <div className="relative h-56 sm:h-72 md:h-96 w-full">
             <Image
               src={project.image}
               alt={project.title}
@@ -44,8 +44,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             />
           </div>
 
-          <div className="p-8">
-            <h1 className="text-4xl font-bold mb-4 text-gray-900 dark:text-white">
+          <div className="p-5 sm:p-8">
+            <h1 className="text-2xl sm:text-4xl font-bold mb-4 text-gray-900 dark:text-white">
               {project.title}
             </h1>
 
@@ -90,14 +90,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3 sm:gap-4">
               {project.liveUrl && (
-                <Button href={project.liveUrl} variant="primary" className="flex items-center gap-2">
+                <Button href={project.liveUrl} variant="primary" className="inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                   <FiExternalLink /> Live Demo
                 </Button>
               )}
               {project.githubUrl && (
-                <Button href={project.githubUrl} variant="outline" className="flex items-center gap-2">
+                <Button href={project.githubUrl} variant="outline" className="inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                   <FiGithub /> View Code
                 </Button>
               )}

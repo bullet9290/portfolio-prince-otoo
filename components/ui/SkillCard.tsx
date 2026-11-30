@@ -14,7 +14,7 @@ interface SkillCardProps {
   delay?: number
 }
 
-export default function SkillCard({ name, iconName, color = '#6366f1', delay = 0 }: SkillCardProps) {
+export default function SkillCard({ name, iconName, color = '#0F969C', delay = 0 }: SkillCardProps) {
   const IconComponent = icons[iconName as keyof typeof icons]
 
   if (!IconComponent) {
@@ -24,32 +24,38 @@ export default function SkillCard({ name, iconName, color = '#6366f1', delay = 0
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, delay }}
-      whileHover={{ 
-        scale: 1.05,
-        rotateY: 5,
-        rotateX: 5,
-        boxShadow: '0 20px 30px -10px rgba(0,0,0,0.2)',
-        transition: { duration: 0.2 }
+      initial={{ opacity: 0, y: 24, scale: 0.92 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ type: 'spring', stiffness: 150, damping: 18, delay }}
+      whileHover={{
+        y: -8,
+        scale: 1.06,
+        rotateY: 8,
+        rotateX: 6,
+        transition: { type: 'spring', stiffness: 300, damping: 15 },
       }}
-      className="group relative bg-white dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer"
+      whileTap={{ scale: 0.96 }}
+      className="group relative bg-white/80 dark:bg-[#072E33]/80 backdrop-blur-sm rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-2xl hover:shadow-primary/20 border border-primary/15 dark:border-secondary/20 transition-colors duration-300 cursor-pointer overflow-hidden"
       style={{ transformStyle: 'preserve-3d' }}
     >
-      <div className="flex flex-col items-center gap-4">
+      {/* Animated corner glow on hover */}
+      <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-primary/30 via-transparent to-secondary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+
+      <div className="relative z-10 flex flex-col items-center gap-3 sm:gap-4">
         <motion.div
           animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut', delay: delay * 0.2 }}
-          className="text-5xl"
+          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut', delay: delay * 0.3 }}
+          whileHover={{ rotate: [0, -10, 10, 0], scale: 1.15 }}
+          className="text-4xl sm:text-5xl transition-transform duration-300"
           style={{ color }}
         >
           <IconComponent />
         </motion.div>
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-white">{name}</h3>
+        <h3 className="text-sm sm:text-base font-semibold text-center text-gray-800 dark:text-white">
+          {name}
+        </h3>
       </div>
-      <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/20 to-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
     </motion.div>
   )
 }

@@ -9,11 +9,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#6366f1',     // Indigo
-        secondary: '#ec489a',   // Pink
-        accent: '#14b8a6',      // Teal
-        dark: '#0f0f1a',
-        light: '#f9fafb',
+        primary: '#0F969C',
+        secondary: '#6DA5C0',
+        accent: '#0C7075',
+        dark: '#05161A',
+        light: '#EEF6F7',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
@@ -22,7 +22,7 @@ module.exports = {
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'hero-gradient': 'linear-gradient(135deg, #6366f1 0%, #ec489a 50%, #14b8a6 100%)',
+        'hero-gradient': 'linear-gradient(135deg, #05161A 0%, #0C7075 50%, #0F969C 100%)',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
@@ -38,8 +38,8 @@ module.exports = {
           '50%': { transform: 'translateY(-20px)' },
         },
         glow: {
-          '0%, 100%': { boxShadow: '0 0 5px rgba(99, 102, 241, 0.5)' },
-          '50%': { boxShadow: '0 0 20px rgba(99, 102, 241, 0.8)' },
+          '0%, 100%': { boxShadow: '0 0 5px rgba(15, 150, 156, 0.5)' },
+          '50%': { boxShadow: '0 0 20px rgba(109, 165, 192, 0.8)' },
         },
         slideUp: {
           '0%': { transform: 'translateY(30px)', opacity: '0' },

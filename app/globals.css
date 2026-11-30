@@ -5,11 +5,11 @@
 
 @theme {
   /* Colors */
-  --color-primary: #6366f1;
-  --color-secondary: #ec489a;
-  --color-accent: #14b8a6;
-  --color-dark: #0f0f1a;
-  --color-light: #f9fafb;
+  --color-primary: #0F969C;
+  --color-secondary: #6DA5C0;
+  --color-accent: #0C7075;
+  --color-dark: #05161A;
+  --color-light: #EEF6F7;
 
   /* Font families */
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -64,13 +64,13 @@
     @apply bg-white/30 dark:bg-gray-900/30 backdrop-blur-md border border-white/20 dark:border-gray-700/30;
   }
   .gradient-text {
-    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#05161A] via-[#0C7075] to-[#294D61] dark:from-[#6DA5C0] dark:via-[#0F969C] dark:to-[#6DA5C0] bg-clip-text text-transparent;
   }
   .card-hover {
     @apply transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] hover:-translate-y-1;
   }
   .btn-primary {
-    @apply relative overflow-hidden bg-gradient-to-r from-primary to-secondary text-white font-semibold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95;
+    @apply relative overflow-hidden bg-gradient-to-r from-accent to-primary text-white font-semibold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95;
   }
   .btn-primary::before {
     content: '';
@@ -80,21 +80,17 @@
     @apply translate-x-[100%];
   }
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24;
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-24;
   }
   .section-title {
-    @apply text-4xl md:text-5xl font-bold text-center mb-4;
+    @apply text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-4;
   }
   .section-subtitle {
-    @apply text-xl text-gray-600 dark:text-gray-400 text-center max-w-3xl mx-auto mb-12;
+    @apply text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 text-center max-w-3xl mx-auto mb-8 md:mb-12;
   }
 }
 
-@variant dark {
-  :root {
-    color-scheme: dark;
-  }
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @keyframes float {
   0% { transform: translateY(0px); }
